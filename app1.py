@@ -92,6 +92,7 @@ class Snake:
             del self.body[0]
         return True
 
+
 class Food:
     def __init__(self, snake):
         self.size = SNAKE_SIZE
@@ -104,6 +105,7 @@ class Food:
             food_y = round(random.randrange(0, HEIGHT - self.size) / self.size) * self.size
             if [food_x, food_y] not in snake.body:
                 return food_x, food_y
+
 
 class Game:
     def __init__(self):
@@ -148,7 +150,7 @@ class Game:
 
     def draw_score(self, snake):
         score = snake.length - 1
-        value = score_font.render(str(score), False, SNAKE_COLOR) 
+        value = score_font.render(str(score), False, SNAKE_COLOR)
         text_rect = value.get_rect()
         text_rect.topright = (WIDTH - 10, 10)
         display.blit(value, text_rect)
@@ -171,6 +173,7 @@ class Game:
         overlay.set_alpha(alpha)
         overlay.fill(color)
         display.blit(overlay, (overlay_x, overlay_y))
+
 
 def main():
     game = Game()
@@ -269,6 +272,7 @@ def main():
         main()
     pygame.quit()
     quit()
+
 
 if __name__ == "__main__":
     main()
